@@ -29,6 +29,7 @@ class _QuizAppState extends State<QuizApp> {
 
   void onAnswerSelected(String answer) {
     // todo: Navigate to the next question
+    widget.quizService.addAnswer(answer);
     setState(() {
       if (currentQuestion < 1) {
         currentQuestion++;
@@ -60,11 +61,11 @@ class _QuizAppState extends State<QuizApp> {
                   onStartPresssed: onStartPressed,
                 )
               : isFinishQuiz
-              ? ResultScreen(
-                  onReStartPressed: onReStartPressed
-                )
-              : QuestionScreen(onAnswerSelected: onAnswerSelected
-              ),
+              ? ResultScreen(onReStartPressed: onReStartPressed)
+              : QuestionScreen(
+                  question: widget.quizService.quiz.questions[currentQuestion],
+                  onAnswerSelected: onAnswerSelected,
+                ),
         ),
       ),
     );

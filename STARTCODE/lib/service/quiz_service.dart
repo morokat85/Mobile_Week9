@@ -3,9 +3,14 @@ import '../model/quiz.dart';
 
 class QuizService {
   late Quiz quiz;
+  List<String> playerAnswer = [];
 
   QuizService() {
     _createQuestion();
+  }
+
+  void addAnswer(String answer) {
+    playerAnswer.add(answer);
   }
 
   void _createQuestion() {
