@@ -61,7 +61,10 @@ class _QuizAppState extends State<QuizApp> {
                   onStartPresssed: onStartPressed,
                 )
               : isFinishQuiz
-              ? ResultScreen(onReStartPressed: onReStartPressed)
+              ? ResultScreen(
+                onReStartPressed: onReStartPressed,
+                score: widget.quizService.calculateScore(),
+                )
               : QuestionScreen(
                   question: widget.quizService.quiz.questions[currentQuestion],
                   onAnswerSelected: onAnswerSelected,

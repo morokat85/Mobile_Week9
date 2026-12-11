@@ -13,6 +13,17 @@ class QuizService {
     playerAnswer.add(answer);
   }
 
+  int calculateScore(){
+    int score = 0;
+
+    for(int i = 0; i < quiz.questions.length; i++ ){
+      if (playerAnswer[i] == quiz.questions[i].goodAnswer){
+        score += 5;
+      }
+      }
+      return score;
+  }
+
   void _createQuestion() {
     Question q1 = const Question(
       title: "Who is the best teacher?",
@@ -27,5 +38,7 @@ class QuizService {
 
     List<Question> myQuestions = [q1, q2];
     quiz = Quiz(title: "Crazy Quizz", questions: myQuestions);
+
+    
   }
 }
